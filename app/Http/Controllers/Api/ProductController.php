@@ -9,6 +9,7 @@ use Illuminate\Support\Facades\Validator;
 
 class ProductController extends Controller
 {
+    
     public function index(Request $request)
     {
         $query = Product::query();
@@ -21,9 +22,9 @@ class ProductController extends Controller
             $query->where('category', $request->category);
         }
 
-        $products = $query->paginate($request->limit ?? 10);
-
-        return response()->json($products);
+        return response()->json(
+            $query->paginate($request->limit ?? 10)
+        );
     }
 
     public function show($id)
